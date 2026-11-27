@@ -1,5 +1,10 @@
-// Bootstrap: render the page for the current hash, re-render on navigation.
+// Boot the site: paint the page for the hash in the address bar, then
+// repaint whenever the hash changes (back/forward buttons, nav links).
 import { render } from './views.js';
 
-window.addEventListener('hashchange', render);
-render();
+function boot() {
+  window.addEventListener('hashchange', () => render());
+  render();
+}
+
+boot();
